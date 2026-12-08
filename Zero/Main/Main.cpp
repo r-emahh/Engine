@@ -7,6 +7,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 		.title = "Engine",
 		.width = 1280,
 		.height = 720,
+		.isWindowed = true
 	};
 
 	try {
