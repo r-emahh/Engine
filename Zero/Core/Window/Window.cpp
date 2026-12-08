@@ -8,19 +8,20 @@ Window::Window(const WindowConfig& config) {
 		throw std::logic_error("Window already created");
 	}
 
+	// ログ出力設定は先に行う
+	SetOutApplicationLogValidFlag(FALSE);
+
 	if (ChangeWindowMode(config.isWindowed) != DX_CHANGESCREEN_OK) {
 		throw std::runtime_error("ChangeWindowMode failed");
 	}
 
-	if (SetGraphMode(config.width, config.height, config.color) == -1) {
+	if (SetGraphMode(config.width, config.height, config.color) != DX_CHANGESCREEN_OK) {
 		throw std::runtime_error("SetGraphMode failed");
 	}
 
 	if (SetMainWindowText(config.title.c_str()) == -1) {
 		throw std::runtime_error("SetMainWindowText failed");
 	}
-
-	SetOutApplicationLogValidFlag(FALSE);
 
 	if (DxLib_Init() == -1) {
 		throw std::runtime_error("DxLib_Init failed");
