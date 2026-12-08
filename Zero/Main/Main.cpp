@@ -1,5 +1,5 @@
 ﻿#include"pch.h"
-#include"Core/Window/WindowConfig.h"
+#include"Core/DxLib/WindowConfig.h"
 #include"Core/Application/Application.h"
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {

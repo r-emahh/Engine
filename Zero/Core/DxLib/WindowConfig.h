@@ -2,7 +2,7 @@
 #include <string>
 
 /// <summary>
-/// ウィンドウの初期生成時に使用する情報をまとめた構造体
+/// DxLibの初期生成時に使用する情報をまとめた構造体
 /// </summary>
 struct WindowConfig {
 	std::string title = "Engine";

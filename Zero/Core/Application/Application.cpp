@@ -1,16 +1,19 @@
 ﻿#include "pch.h"
 #include "Application.h"
 #include "Core/Window/Window.h"
-#include "Core/Window/WindowConfig.h"
+#include "Core/DxLib/WindowConfig.h"
+#include "Core/DxLib/DxLibSystem.h"
 
 /// <summary>
 /// コンストラクタ
 /// </summary>
-/// <param name="windowConfig">ウィンドウのステータスを管理する構造体</param>
+/// <param name="windowConfig">DxLibの初期生成時に使用する情報をまとめた構造体</param>
 Application::Application(const WindowConfig& windowConfig)
-	: window(std::make_unique<Window>(windowConfig)) {
+	: dxLib(std::make_unique<DxLibSystem>(windowConfig))
+	, window(std::make_unique<Window>()) {
 
 }
+
 Application::~Application() = default;
 
 

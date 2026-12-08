@@ -8,15 +8,16 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Core\Window\Window.h" />
-    <ClInclude Include="Core\Window\WindowConfig.h" />
+    <ClInclude Include="Core\DxLib\WindowConfig.h" />
     <ClInclude Include="pch.h" />
-    <ClInclude Include="Core\WindowUmbrella.h" />
     <ClInclude Include="Core\Application\Application.h" />
+    <ClInclude Include="Core\DxLib\DxLibSystem.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\Window\Window.cpp" />
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="Main\Main.cpp" />
     <ClCompile Include="Core\Application\Application.cpp" />
+    <ClCompile Include="Core\DxLib\DxLibSystem.cpp" />
   </ItemGroup>
 </Project>
