@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-struct WindowConfig;
+struct DxLibConfig;
 class DxLibSystem;
 class Window;
 
@@ -9,7 +9,7 @@ class Window;
 /// </summary>
 class Application {
 public:
-	explicit Application(const WindowConfig& windowConfig);
+	explicit Application(const DxLibConfig& config);
 	~Application();
 
 	// コピー、ムーブ禁止

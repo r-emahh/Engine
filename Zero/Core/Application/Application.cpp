@@ -1,15 +1,15 @@
 ﻿#include "pch.h"
 #include "Application.h"
-#include "Core/Window/Window.h"
-#include "Core/DxLib/WindowConfig.h"
+#include "Core/DxLib/DxLibConfig.h"
 #include "Core/DxLib/DxLibSystem.h"
+#include "Core/Window/Window.h"
 
 /// <summary>
 /// コンストラクタ
 /// </summary>
-/// <param name="windowConfig">DxLibの初期生成時に使用する情報をまとめた構造体</param>
-Application::Application(const WindowConfig& windowConfig)
-	: dxLib(std::make_unique<DxLibSystem>(windowConfig))
+/// <param name="DxLibConfig">DxLibの初期生成時に使用する情報をまとめた構造体</param>
+Application::Application(const DxLibConfig& config)
+	: dxLib(std::make_unique<DxLibSystem>(config))
 	, window(std::make_unique<Window>()) {
 
 }

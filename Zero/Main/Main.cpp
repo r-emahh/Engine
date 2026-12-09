@@ -1,9 +1,9 @@
 ﻿#include"pch.h"
-#include"Core/DxLib/WindowConfig.h"
+#include"Core/DxLib/DxLibConfig.h"
 #include"Core/Application/Application.h"
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
-	WindowConfig config{
+	DxLibConfig config{
 		.title = "Engine",
 		.width = 1280,
 		.height = 720,
