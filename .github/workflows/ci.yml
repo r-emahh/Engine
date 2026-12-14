@@ -1,0 +1,121 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: "失敗通知をテストするために意図的に失敗させる"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run build / checks
+        shell: bash
+        env:
+          SIMULATE_FAILURE: ${{ inputs.simulate_failure }}
+        run: |
+          set -o pipefail
+          {
+            if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${SIMULATE_FAILURE}" = "true" ]; then
+              echo "Building Zero..."
+              echo "Zero/src/Example.cpp(42,10): error C2065: 'UndefinedSymbol': undeclared identifier"
+              echo "Zero/src/Example.cpp(43,5): fatal error LNK1120: 1 unresolved externals"
+              exit 1
+            fi
+
+            # TODO: 後から実際のビルド／テストコマンドに差し替える
+            echo "Placeholder CI check passed."
+          } 2>&1 | tee ci.log
+
+      - name: Notify Discord on failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          EVENT_NAME: ${{ github.event_name }}
+          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          webhook_url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
+          if not webhook_url:
+              print("::warning::DISCORD_WEBHOOK_URL is not set. Skipping Discord notification.")
+              raise SystemExit(0)
+
+          log_path = Path("ci.log")
+          error_lines = []
+          if log_path.exists():
+              lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+              pattern = re.compile(r"(error|fatal error|failed)", re.IGNORECASE)
+              matched = [line for line in lines if pattern.search(line)]
+              if matched:
+                  error_lines = matched[:10]
+              else:
+                  error_lines = lines[-15:]
+
+          excerpt = "\n".join(error_lines).strip() or "(ログを取得できませんでした)"
+          if len(excerpt) > 1500:
+              excerpt = excerpt[:1497] + "..."
+
+          short_sha = os.environ.get("COMMIT_SHA", "")[:7]
+          description = (
+              f"**Repository:** `{os.environ['REPO_NAME']}`\n"
+              f"**Event:** `{os.environ['EVENT_NAME']}` / **Branch:** `{os.environ['BRANCH_NAME']}` (`{short_sha}`)\n"
+              f"**Run:** {os.environ['RUN_URL']}\n\n"
+              f"**エラー抜粋:**\n```text\n{excerpt}\n```"
+          )
+          if len(description) > 3900:
+              description = description[:3897] + "..."
+
+          payload = {
+              "allowed_mentions": {"parse": []},
+              "embeds": [
+                  {
+                      "title": f"[CI Failed] {os.environ['WORKFLOW_NAME']}",
+                      "description": description,
+                      "color": 0xE74C3C,
+                  }
+              ],
+          }
+
+          req = urllib.request.Request(
+              webhook_url,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "User-Agent": "GitHub-Actions-CI-Notifier/1.0",
+              },
+              method="POST",
+          )
+
+          try:
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print(f"Discord notification sent: HTTP {resp.status}")
+          except urllib.error.HTTPError as e:
+              body = e.read().decode("utf-8", errors="replace")
+              print(f"::warning::Failed to send Discord notification: HTTP {e.code} {body}")
+          except Exception as e:
+              print(f"::warning::Failed to send Discord notification: {e}")
+          EOF
