@@ -1,8 +1,8 @@
 ﻿#include "pch.h"
 #include "DxLibSystem.h"
-#include "Core/DxLib/WindowConfig.h"
+#include "Core/DxLib/DxLibConfig.h"
 
-DxLibSystem::DxLibSystem(const WindowConfig& config) {
+DxLibSystem::DxLibSystem(const DxLibConfig& config) {
 
 	if (isInitialized) {
 		throw std::logic_error("DxLib already initialized");

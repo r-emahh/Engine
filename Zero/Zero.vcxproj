@@ -165,7 +165,7 @@
     <ClInclude Include="Core\DxLib\DxLibSystem.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Core\Window\Window.h" />
-    <ClInclude Include="Core\DxLib\WindowConfig.h" />
+    <ClInclude Include="Core\DxLib\DxLibConfig.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\Application\Application.cpp" />

@@ -8,7 +8,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Core\Window\Window.h" />
-    <ClInclude Include="Core\DxLib\WindowConfig.h" />
+    <ClInclude Include="Core\DxLib\DxLibConfig.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Core\Application\Application.h" />
     <ClInclude Include="Core\DxLib\DxLibSystem.h" />
