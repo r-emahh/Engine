@@ -6,17 +6,17 @@
 
 ## P0: すぐに対応（ビルド整合性・プロジェクト構成）
 
-- [ ] **未コミット変更の整理・コミット**
+- [x] **未コミット変更の整理・コミット**
   - コミット `b836479`（`WindowConfig` の名前変更）に追従した以下の未コミットファイルをコミットし、HEAD 単体でビルドできる状態に戻す。
     - `Zero/Core/DxLib/DxLibSystem.cpp`
     - `Zero/Zero.vcxproj`
     - `Zero/Zero.vcxproj.filters`
-- [ ] **`.agents/` の Git 管理方針を決定**
+- [x] **`.agents/` の Git 管理方針を決定**
   - `.gitignore` に追加するか、チーム共有スキルとしてリポジトリにコミットするかを決める。
 
 ## P1: 優先度高（モジュール拡張前の基盤分離）
 
-- [ ] **フレームワーク（lib）とアプリ（exe）の分離**
+- [x] **フレームワーク（lib）とアプリ（exe）の分離**
   - `Zero`（静的ライブラリ: `Core/` 以下）と `Sandbox`（実行ファイル: `Main.cpp` およびゲームコード）にプロジェクトを分割する。
   - `Zero/Core/Application/Application.cpp` にある仮描画（`DrawString(0, 0, "Zero", ...)`）を取り除き、ゲーム側から初期シーンや設定を差し込めるようにする。
 - [ ] **設定構造体（`DxLibConfig`）の整理**
