@@ -1,6 +1,7 @@
-﻿#include"pch.h"
-#include"Core/DxLib/DxLibConfig.h"
-#include"Core/Application/Application.h"
+﻿#include <DxLib.h>
+#include <exception>
+#include "Core/DxLib/DxLibConfig.h"
+#include "Core/Application/Application.h"
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 	DxLibConfig config{

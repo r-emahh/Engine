@@ -16,7 +16,6 @@
   <ItemGroup>
     <ClCompile Include="Core\Window\Window.cpp" />
     <ClCompile Include="pch.cpp" />
-    <ClCompile Include="Main\Main.cpp" />
     <ClCompile Include="Core\Application\Application.cpp" />
     <ClCompile Include="Core\DxLib\DxLibSystem.cpp" />
   </ItemGroup>

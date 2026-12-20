@@ -3,5 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="Sandbox/Sandbox.vcxproj" Id="811ec1f8-1f0e-4145-a936-4acbd076dd0e" />
   <Project Path="Zero/Zero.vcxproj" Id="59f35607-d8d4-477a-a647-112b7c76c72c" />
 </Solution>
