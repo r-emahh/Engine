@@ -19,21 +19,27 @@
 - [x] **フレームワーク（lib）とアプリ（exe）の分離**
   - `Zero`（静的ライブラリ: `Core/` 以下）と `Sandbox`（実行ファイル: `Main.cpp` およびゲームコード）にプロジェクトを分割する。
   - `Zero/Core/Application/Application.cpp` にある仮描画（`DrawString(0, 0, "Zero", ...)`）を取り除き、ゲーム側から初期シーンや設定を差し込めるようにする。
-- [ ] **設定構造体（`DxLibConfig`）の整理**
+- [x] **設定構造体（`DxLibConfig`）の整理**
   - `AppConfig`（`WindowConfig`, `TimeConfig`, `LogConfig` 等を内包）に整理し、`DxLibSystem` には初期化前に必要な設定のみを渡す。
+    - `AppConfig`（`DxLibConfig` + `TimeConfig`）で対応済み。`DxLibConfig` は初期化前の設定のみのため名前を維持。`LogConfig` は Log 実装時に追加する。
   - `Window` 側に初期化後の状態取得・変更責務を寄せる（将来のモード切替・解像度変更とリソース再生成連携を見据える）。
-- [ ] **メインループの骨組み・時間制御の導入**
+    - 使う機能がまだないため後回し。Window・Display（モード切替・解像度変更）の実装時に対応する。
+- [x] **メインループの骨組み・時間制御の導入**
   - `Application::Run()` を `ScreenFlip` の垂直同期待ち依存から脱却させ、デルタタイム計測・固定フレーム待機を組み込む。
+    - `Time` クラスと `waitVSync` 設定で対応済み。
   - `ClearDrawScreen()` / `ScreenFlip()` の呼び出しを `Renderer` へ移す準備を行う。
+    - P2 の Virtual Screen / Renderer 実装時にまとめて対応する。
 
 ## P2: 優先度中（Core モジュールの実装順序）
 
 1. [ ] **Log / Assert**（他モジュールすべての基盤）
 2. [ ] **Time**（デルタタイム・FPS 制御）
+   - デルタタイム計測と固定 FPS 待機は P1 で実装済み。残りはタイムスケール、可変 FPS など。
 3. [ ] **Handle Wrapper（RAII）**（Resource Cache・Font・Audio の前提）
 4. [ ] **Input**
 5. [ ] **Scene Manager**
 6. [ ] **Virtual Screen / Renderer**（レターボックス転送含む）
+   - `Application::Run()` にある `ClearDrawScreen()` / `ScreenFlip()` を `Renderer` へ移す。
 7. [ ] **Resource Cache**
 8. [ ] **Audio**
 9. [ ] **Tween 等**
