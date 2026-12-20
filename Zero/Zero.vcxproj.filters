@@ -20,4 +20,7 @@
     <ClCompile Include="Core\Application\Application.cpp" />
     <ClCompile Include="Core\DxLib\DxLibSystem.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Props\Common.props" />
+  </ItemGroup>
 </Project>
