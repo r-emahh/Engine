@@ -142,6 +142,7 @@
   <ItemGroup>
     <ClInclude Include="Core\Application\Application.h" />
     <ClInclude Include="Core\DxLib\DxLibSystem.h" />
+    <ClInclude Include="Core\Scene\Scene.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Core\Window\Window.h" />
     <ClInclude Include="Core\DxLib\DxLibConfig.h" />

@@ -2,6 +2,7 @@
 #include <exception>
 #include "Core/DxLib/DxLibConfig.h"
 #include "Core/Application/Application.h"
+#include "Scene/TitleScene.h"
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 	DxLibConfig config{
@@ -12,7 +13,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 	};
 
 	try {
-		Application app(config);
+		Application app(config, std::make_unique<TitleScene>());
 		app.Run();
 	}
 
