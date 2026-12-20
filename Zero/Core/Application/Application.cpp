@@ -1,8 +1,9 @@
 ﻿#include "pch.h"
 #include "Application.h"
-#include "Core/DxLib/DxLibConfig.h"
+#include "AppConfig.h"
 #include "Core/DxLib/DxLibSystem.h"
 #include "Core/Window/Window.h"
+#include "Core/Time/Time.h"
 #include "Core/Scene/Scene.h"
 #include <memory>
 #include <utility>
@@ -11,11 +12,12 @@
 /// <summary>
 /// コンストラクタ
 /// </summary>
-/// <param name="config">DxLibの初期生成時に使用する情報をまとめた構造体</param>
+/// <param name="config">アプリケーション全体の設定を格納する構造体</param>
 /// <param name="initialScene">最初に呼ばれるシーン</param>
-Application::Application(const DxLibConfig& config, std::unique_ptr<Scene> initialScene)
-	: dxLib(std::make_unique<DxLibSystem>(config))
+Application::Application(const AppConfig& config, std::unique_ptr<Scene> initialScene)
+	: dxLib(std::make_unique<DxLibSystem>(config.dxLibConfig))
 	, window(std::make_unique<Window>())
+	, time(std::make_unique<Time>(config.timeConfig.targetFps))
 	, scene(std::move(initialScene)) {
 
 	// initialSceneがなかった場合、例外を投げる。
@@ -40,12 +42,16 @@ Application::~Application() {
 /// メインループ
 /// </summary>
 void Application::Run() {
+	time->Reset();
 	while (window->ProcessEvents()) {
+		time->Tick();
 		Update();
 
 		ClearDrawScreen();
 		Draw();
 		ScreenFlip();
+
+		time->WaitForNextFrame();
 	}
 }
 
@@ -53,7 +59,7 @@ void Application::Run() {
 /// 更新処理
 /// </summary>
 void Application::Update() {
-	scene->Update();
+	scene->Update(time->DeltaTime());
 }
 
 /// <summary>

@@ -1,9 +1,10 @@
 ﻿#pragma once
 #include <memory>
 
-struct DxLibConfig;
+struct AppConfig;
 class DxLibSystem;
 class Window;
+class Time;
 class Scene;
 
 /// <summary>
@@ -11,7 +12,7 @@ class Scene;
 /// </summary>
 class Application {
 public:
-	Application(const DxLibConfig& config, std::unique_ptr<Scene> initialScene);
+	Application(const AppConfig& config, std::unique_ptr<Scene> initialScene);
 	~Application();
 
 	// コピー、ムーブ禁止
@@ -30,10 +31,11 @@ private:
 	/// <summary>
 	/// 生成順と破棄順を意識してメンバ変数を宣言する。
 	/// メンバは逆順に破棄されるため、
-	/// scene → window → dxLib 
+	/// scene → time → window → dxLib 
 	/// の順番に破棄される
 	/// </summary>
 	std::unique_ptr<DxLibSystem> dxLib;
 	std::unique_ptr<Window> window;
+	std::unique_ptr<Time> time;
 	std::unique_ptr<Scene> scene;
 };

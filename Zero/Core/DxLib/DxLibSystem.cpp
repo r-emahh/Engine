@@ -23,6 +23,11 @@ DxLibSystem::DxLibSystem(const DxLibConfig& config) {
 		throw std::runtime_error("SetMainWindowText failed");
 	}
 
+	// フレームの待機は Time 側で行うため、既定では ScreenFlip で垂直同期を待たない
+	if (SetWaitVSyncFlag(config.waitVSync ? TRUE : FALSE) == -1) {
+		throw std::runtime_error("SetWaitVSyncFlag failed");
+	}
+
 	if (DxLib_Init() == -1) {
 		throw std::runtime_error("DxLib_Init failed");
 	}
