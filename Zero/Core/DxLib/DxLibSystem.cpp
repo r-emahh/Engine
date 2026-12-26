@@ -13,6 +13,11 @@ DxLibSystem::DxLibSystem(const DxLibConfig& config) {
 	// ログ出力設定は先に行う
 	SetOutApplicationLogValidFlag(FALSE);
 
+	// 以降、DxLib に渡す文字列はすべて UTF-8 として扱う
+	if (SetUseCharCodeFormat(DX_CHARCODEFORMAT_UTF8) == -1) {
+		throw std::runtime_error("SetUseCharCodeFormat failed");
+	}
+
 	if (ChangeWindowMode(config.isWindowed) != DX_CHANGESCREEN_OK) {
 		throw std::runtime_error("ChangeWindowMode failed");
 	}

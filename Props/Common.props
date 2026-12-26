@@ -12,7 +12,8 @@
 			<ConformanceMode>true</ConformanceMode>
 			<LanguageStandard>stdcpp23</LanguageStandard>
 			<PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-			<AdditionalIncludeDirectories>$(DxLibDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+			<ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+			<AdditionalOptions>/utf-8 /external:I "$(DxLibDir)" %(AdditionalOptions)</AdditionalOptions>
 		</ClCompile>
 		<Link>
 			<AdditionalLibraryDirectories>$(DxLibDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
