@@ -8,14 +8,14 @@
 #include "Game/Scene/TitleScene.h"
 
 namespace {
-	// UTF-8 の文字列を、Windows API 用の UTF-16 に変換する
-	std::wstring ToWide(std::string_view text) {
-		const int length = static_cast<int>(text.size());
-		const int size = MultiByteToWideChar(CP_UTF8, 0, text.data(), length, nullptr, 0);
-		std::wstring result(size, L'\0');
-		MultiByteToWideChar(CP_UTF8, 0, text.data(), length, result.data(), size);
-		return result;
-	}
+// UTF-8 の文字列を、Windows API 用の UTF-16 に変換する
+std::wstring ToWide(std::string_view text) {
+	const int length = static_cast<int>(text.size());
+	const int size = MultiByteToWideChar(CP_UTF8, 0, text.data(), length, nullptr, 0);
+	std::wstring result(size, L'\0');
+	MultiByteToWideChar(CP_UTF8, 0, text.data(), length, result.data(), size);
+	return result;
+}
 }
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {

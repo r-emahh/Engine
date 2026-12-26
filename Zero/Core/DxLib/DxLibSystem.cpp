@@ -6,8 +6,8 @@ namespace zero {
 
 DxLibSystem::DxLibSystem(const DxLibConfig& config) {
 
-	if (isInitialized) {
-		throw std::logic_error("DxLib already initialized");
+	if (wasInitAttempted) {
+		throw std::logic_error("DxLib can be initialized only once per process");
 	}
 
 	// ログ出力設定は先に行う
@@ -35,6 +35,9 @@ DxLibSystem::DxLibSystem(const DxLibConfig& config) {
 		throw std::runtime_error("SetWaitVSyncFlag failed");
 	}
 
+	// 失敗した場合、再試行させないように呼び出す前にフラグを立てる。
+	wasInitAttempted = true;
+
 	if (DxLib_Init() == -1) {
 		throw std::runtime_error("DxLib_Init failed");
 	}
@@ -44,10 +47,6 @@ DxLibSystem::DxLibSystem(const DxLibConfig& config) {
 		DxLib_End();
 		throw std::runtime_error("SetDrawScreen failed");
 	}
-
-	// 初期化が成功したらtrueにする
-	isInitialized = true;
-
 }
 
 DxLibSystem::~DxLibSystem() {
