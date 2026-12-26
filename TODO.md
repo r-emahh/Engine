@@ -55,13 +55,13 @@
 
 ### M0: 土台を直す
 
-- [ ] **未コミット変更のビルドエラー修正**（C2259）
+- [x] **未コミット変更のビルドエラー修正**（C2259）
   - `Scene::Initialize()` を既定の空実装 `{}` に戻す。
 - [ ] **文字コードを UTF-8 に統一**
   - `Props/Common.props` に `/utf-8` を追加し、`$(DxLibDir)` を外部インクルード扱い（`/external:I` + `/external:W0`）にする。`/utf-8` だけでは DxLib のヘッダーが C4828 でエラーになる。
   - `DxLibSystem` のログ設定の直後で `SetUseCharCodeFormat(DX_CHARCODEFORMAT_UTF8)` を呼ぶ。
   - `MessageBoxA` を UTF-16 変換 + `MessageBoxW` に置き換える。
-- [ ] **`namespace zero` の導入**
+- [x] **`namespace zero` の導入**
 - [ ] **Log / Assert**
   - `AppConfig` に `LogConfig` を追加する。DxLib の初期化前・終了後にも書けるよう、DxLib に依存させない。
   - DxLib 自身のログを Debug では有効にする。
