@@ -1,4 +1,7 @@
 ﻿#pragma once
+
+namespace zero {
+
 struct DxLibConfig;
 
 /// <summary>
@@ -17,3 +20,5 @@ private:
 	// DxLib はプロセス内で一度だけ初期化する
 	static inline bool isInitialized = false;
 };
+
+}

@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+namespace zero {
+
 /// <summary>
 /// 時間制御の設定を格納する構造体
 /// </summary>
@@ -12,3 +14,5 @@ struct TimeConfig {
 	int targetFps = 60;
 
 };
+
+}

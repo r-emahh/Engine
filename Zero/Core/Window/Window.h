@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+namespace zero {
+
 /// <summary>
 /// メッセージ処理・ウィンドウ状態の操作
 /// </summary>
@@ -10,3 +12,5 @@ public:
 
 	bool ProcessEvents();
 };
+
+}

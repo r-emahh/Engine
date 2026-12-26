@@ -4,6 +4,8 @@
 
 #pragma comment(lib, "winmm.lib")
 
+namespace zero {
+
 namespace {
 	// ブレークポイントやウィンドウのドラッグで長く止まった後に、deltaTime が巨大にならないための上限
 	constexpr float MaxDeltaTime = 0.25f;
@@ -54,4 +56,6 @@ void Time::WaitForNextFrame() {
 	if (now > nextFrame) {
 		nextFrame = now + frameDuration;
 	}
+}
+
 }

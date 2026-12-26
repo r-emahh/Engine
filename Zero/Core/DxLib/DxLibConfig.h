@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include <string>
 
+namespace zero {
+
 /// <summary>
 /// DxLibの初期生成時に使用する情報をまとめた構造体
 /// </summary>
@@ -36,3 +38,5 @@ struct DxLibConfig {
 	/// </summary>
 	bool waitVSync = false;
 };
+
+}

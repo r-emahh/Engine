@@ -5,7 +5,7 @@
 /// タイトルシーン（動作確認用）
 /// </summary>
 class TitleScene :
-	public Scene {
+	public zero::Scene {
 
 public:
 	void Update(float deltaTime) override;

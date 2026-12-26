@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include <memory>
 
+namespace zero {
+
 struct AppConfig;
 class DxLibSystem;
 class Window;
@@ -46,3 +48,5 @@ private:
 	std::unique_ptr<Time> time;
 	std::unique_ptr<Scene> scene;
 };
+
+}

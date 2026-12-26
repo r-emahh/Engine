@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include <chrono>
 
+namespace zero {
+
 /// <summary>
 /// デルタタイムの計測と、固定フレームレートの待機を行うクラス
 /// </summary>
@@ -30,3 +32,5 @@ private:
 	Clock::time_point nextFrame;
 	float deltaTime = 0.0f;
 };
+
+}

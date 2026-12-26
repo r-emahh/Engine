@@ -9,6 +9,8 @@
 #include <stdexcept>
 #include <utility>
 
+namespace zero {
+
 /// <summary>
 /// コンストラクタ
 /// </summary>
@@ -73,4 +75,6 @@ void Application::Update() {
 /// </summary>
 void Application::Draw() {
 	scene->Draw();
+}
+
 }

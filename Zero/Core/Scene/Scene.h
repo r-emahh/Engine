@@ -1,5 +1,7 @@
 ﻿#pragma once
 
+namespace zero {
+
 /// <summary>
 /// Sceneの基底クラス
 /// </summary>
@@ -27,3 +29,5 @@ public:
 	virtual void Terminate() noexcept {}
 
 };
+
+}

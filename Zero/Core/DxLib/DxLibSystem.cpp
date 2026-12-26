@@ -2,6 +2,8 @@
 #include "DxLibSystem.h"
 #include "Core/DxLib/DxLibConfig.h"
 
+namespace zero {
+
 DxLibSystem::DxLibSystem(const DxLibConfig& config) {
 
 	if (isInitialized) {
@@ -45,4 +47,6 @@ DxLibSystem::DxLibSystem(const DxLibConfig& config) {
 
 DxLibSystem::~DxLibSystem() {
 	DxLib_End();
+}
+
 }

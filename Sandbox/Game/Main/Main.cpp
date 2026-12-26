@@ -7,7 +7,7 @@
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 
-	AppConfig config{
+	zero::AppConfig config{
 		.dxLibConfig = {
 			.title = "Engine",
 			.width = 1280,
@@ -21,7 +21,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 	};
 
 	try {
-		Application app(config);
+		zero::Application app(config);
 		app.Run(std::make_unique<TitleScene>());
 	}
 
