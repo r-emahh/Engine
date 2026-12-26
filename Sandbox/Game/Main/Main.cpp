@@ -1,5 +1,6 @@
 ﻿#include <DxLib.h>
 #include <exception>
+#include <memory>
 #include "Core/Application/AppConfig.h"
 #include "Core/Application/Application.h"
 #include "Game/Scene/TitleScene.h"
@@ -20,8 +21,8 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 	};
 
 	try {
-		Application app(config, std::make_unique<TitleScene>());
-		app.Run();
+		Application app(config);
+		app.Run(std::make_unique<TitleScene>());
 	}
 
 	catch (const std::exception& exception) {

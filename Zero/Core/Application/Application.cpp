@@ -6,42 +6,48 @@
 #include "Core/Time/Time.h"
 #include "Core/Scene/Scene.h"
 #include <memory>
-#include <utility>
 #include <stdexcept>
+#include <utility>
 
 /// <summary>
 /// コンストラクタ
 /// </summary>
 /// <param name="config">アプリケーション全体の設定を格納する構造体</param>
-/// <param name="initialScene">最初に呼ばれるシーン</param>
-Application::Application(const AppConfig& config, std::unique_ptr<Scene> initialScene)
-	: dxLib(std::make_unique<DxLibSystem>(config.dxLibConfig))
-	, window(std::make_unique<Window>())
-	, time(std::make_unique<Time>(config.timeConfig.targetFps))
-	, scene(std::move(initialScene)) {
+Application::Application(const AppConfig& config) {
+	// DxLibの初期化
+	dxLib = std::make_unique<DxLibSystem>(config.dxLibConfig);
 
-	// initialSceneがなかった場合、例外を投げる。
-	if (!scene) {
-		throw std::invalid_argument("initialScene is null");
-	}
+	// Windowの初期化
+	window = std::make_unique<Window>();
 
-	// sceneの初期化をする。
-	scene->Initialize();
-
+	// Timeの初期化
+	time = std::make_unique<Time>(config.timeConfig.targetFps);
 }
 
 /// <summary>
 /// デストラクタ
 /// </summary>
 Application::~Application() {
-	scene->Terminate();
+
+	// Run() の前や、シーンの初期化に失敗したときは空になる
+	if (scene) {
+		scene->Terminate();
+	}
 }
 
 
 /// <summary>
 /// メインループ
 /// </summary>
-void Application::Run() {
+void Application::Run(std::unique_ptr<Scene> initialScene) {
+	if (!initialScene) {
+		throw std::invalid_argument("initialScene is null");
+	}
+
+	// 初期化に成功したシーンだけを保持する（失敗時に Terminate() を呼ばないため）
+	initialScene->Initialize();
+	scene = std::move(initialScene);
+
 	time->Reset();
 	while (window->ProcessEvents()) {
 		time->Tick();

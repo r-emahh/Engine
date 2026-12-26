@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include <DxLib.h>
 #include "Core/Scene/Scene.h"
 
 /// <summary>

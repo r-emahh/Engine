@@ -12,14 +12,21 @@ class Scene;
 /// </summary>
 class Application {
 public:
-	Application(const AppConfig& config, std::unique_ptr<Scene> initialScene);
+	explicit Application(const AppConfig& config);
 	~Application();
 
 	// コピー、ムーブ禁止
 	Application(const Application&) = delete;
+	Application(Application&&) = delete;
 	Application& operator=(const Application&) = delete;
+	Application& operator=(Application&&) = delete;
 
-	void Run();
+	/// <summary>
+	/// 初期シーンを初期化し、メインループを開始する。
+	/// 1つの Application につき1回だけ呼ぶ。
+	/// </summary>
+	/// <param name="initialScene">最初に実行するシーン</param>
+	void Run(std::unique_ptr<Scene> initialScene);
 
 private:
 
