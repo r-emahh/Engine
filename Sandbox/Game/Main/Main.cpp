@@ -5,7 +5,7 @@
 #include <string_view>
 #include "Core/Application/AppConfig.h"
 #include "Core/Application/Application.h"
-#include "Game/Scene/TitleScene.h"
+#include "Game/Scenes/TitleScene.h"
 
 namespace {
 // UTF-8 の文字列を、Windows API 用の UTF-16 に変換する
