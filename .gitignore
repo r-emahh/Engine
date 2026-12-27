@@ -78,3 +78,6 @@ Testing/
 
 # DxLib
 Log.txt
+
+# Debugフォルダは必要なので残す
+!/Zero/Core/Debug/

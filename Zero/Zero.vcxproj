@@ -142,8 +142,13 @@
   <ItemGroup>
     <ClInclude Include="Core\Application\AppConfig.h" />
     <ClInclude Include="Core\Application\Application.h" />
+    <ClInclude Include="Core\Debug\Assert.h" />
+    <ClInclude Include="Core\Debug\ErrorDialog.h" />
     <ClInclude Include="Core\DxLib\DxLibSystem.h" />
+    <ClInclude Include="Core\Log\Log.h" />
+    <ClInclude Include="Core\Log\LogConfig.h" />
     <ClInclude Include="Core\Scene\Scene.h" />
+    <ClInclude Include="Core\Text\Encoding.h" />
     <ClInclude Include="Core\Time\Time.h" />
     <ClInclude Include="Core\Time\TimeConfig.h" />
     <ClInclude Include="pch.h" />
@@ -152,7 +157,11 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Core\Application\Application.cpp" />
+    <ClCompile Include="Core\Debug\Assert.cpp" />
+    <ClCompile Include="Core\Debug\ErrorDialog.cpp" />
     <ClCompile Include="Core\DxLib\DxLibSystem.cpp" />
+    <ClCompile Include="Core\Log\Log.cpp" />
+    <ClCompile Include="Core\Text\Encoding.cpp" />
     <ClCompile Include="Core\Time\Time.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>

@@ -5,6 +5,7 @@
 #include "Core/Window/Window.h"
 #include "Core/Time/Time.h"
 #include "Core/Scene/Scene.h"
+#include "Core/Log/Log.h"
 #include <memory>
 #include <stdexcept>
 #include <utility>
@@ -16,8 +17,14 @@ namespace zero {
 /// </summary>
 /// <param name="config">アプリケーション全体の設定を格納する構造体</param>
 Application::Application(const AppConfig& config) {
+
+	// Logの初期化
+	Log::Initialize(config.logConfig);
+
 	// DxLibの初期化
+	Log::Debug("DxLib の初期化を開始");
 	dxLib = std::make_unique<DxLibSystem>(config.dxLibConfig);
+	Log::Debug("DxLib の初期化が完了");
 
 	// Windowの初期化
 	window = std::make_unique<Window>();

@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "Core/DxLib/DxLibConfig.h"
+#include "Core/Log/LogConfig.h"
 #include "Core/Time/TimeConfig.h"
 
 namespace zero {
@@ -9,9 +10,14 @@ namespace zero {
 /// </summary>
 struct AppConfig {
 
+	// DxLibのコンフィグ構造体
 	DxLibConfig dxLibConfig;
+
+	// Timeのコンフィグ構造体
 	TimeConfig timeConfig;
 
+	// Logのコンフィグ構造体
+	LogConfig logConfig;
 };
 
 }

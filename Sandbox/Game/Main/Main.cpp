@@ -2,20 +2,20 @@
 #include <exception>
 #include <memory>
 #include <string>
-#include <string_view>
 #include "Core/Application/AppConfig.h"
 #include "Core/Application/Application.h"
 #include "Game/Scenes/TitleScene.h"
 
+#include "Core/Log/Log.h"
+#include "Core/Text/Encoding.h"
+
 namespace {
-// UTF-8 の文字列を、Windows API 用の UTF-16 に変換する
-std::wstring ToWide(std::string_view text) {
-	const int length = static_cast<int>(text.size());
-	const int size = MultiByteToWideChar(CP_UTF8, 0, text.data(), length, nullptr, 0);
-	std::wstring result(size, L'\0');
-	MultiByteToWideChar(CP_UTF8, 0, text.data(), length, result.data(), size);
-	return result;
-}
+// 専用コンソールは開発中(Debug ビルド)だけ開く
+#ifdef _DEBUG
+bool useConsole = true;
+#else
+bool useConsole = false;
+#endif
 }
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
@@ -29,8 +29,9 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 			.isWindowed = true,
 			.waitVSync = false },
 		.timeConfig = {
-			.targetFps = 60
-		}
+			.targetFps = 60 },
+		.logConfig{
+			.useConsole = useConsole }
 	};
 
 	try {
@@ -39,7 +40,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 	}
 
 	catch (const std::exception& exception) {
-		MessageBoxW(nullptr, ToWide(exception.what()).c_str(), L"Error", MB_OK | MB_ICONERROR);
+		MessageBoxW(nullptr, zero::ToWide(exception.what()).c_str(), L"Error", MB_OK | MB_ICONERROR);
 		return -1;
 	}
 
