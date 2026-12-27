@@ -12,10 +12,6 @@ class Log {
 
 public:
 
-	// 出力先を準備する。アプリの起動時に1回呼ぶ
-	static void Initialize(const LogConfig& config);
-
-
 	template <class... Args>
 	static void Debug(std::format_string<Args...> logText, Args&&... args) {
 
@@ -46,6 +42,11 @@ public:
 
 
 private:
+
+	friend class Application;
+	// Initialize を呼べるのは Application だけにする
+	// 出力先を準備する。アプリの起動時に1回呼ぶ
+	static void Initialize(const LogConfig& config);
 
 	// ログを出力する関数
 	static void Write(const LogLevel logLevel, const std::string_view logText);

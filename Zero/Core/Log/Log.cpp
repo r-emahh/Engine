@@ -1,8 +1,8 @@
 ﻿#include "pch.h"
-#include "Log.h"
-#include "Core/Text/Encoding.h"
 #include <Windows.h>
 #include <format>
+#include "Log.h"
+#include "Core/Text/Encoding.h"
 
 namespace zero {
 
@@ -29,7 +29,7 @@ std::string_view ToString(zero::LogLevel logLevel) {
 
 }
 
-void Log::Initialize(const LogConfig& config) {
+void zero::Log::Initialize(const LogConfig& config) {
 	// 使わない設定、または既に開いているなら何もしない
 	if (!config.useConsole || consoleHandle != nullptr) {
 		return;
