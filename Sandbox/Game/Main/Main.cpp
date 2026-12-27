@@ -1,13 +1,10 @@
 ﻿#include <DxLib.h>
 #include <exception>
 #include <memory>
-#include <string>
 #include "Core/Application/AppConfig.h"
 #include "Core/Application/Application.h"
 #include "Game/Scenes/TitleScene.h"
-
-#include "Core/Log/Log.h"
-#include "Core/Text/Encoding.h"
+#include "Core/Debug/ErrorDialog.h"
 
 namespace {
 // 専用コンソールは開発中(Debug ビルド)だけ開く
@@ -40,7 +37,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
 	}
 
 	catch (const std::exception& exception) {
-		MessageBoxW(nullptr, zero::ToWide(exception.what()).c_str(), L"Error", MB_OK | MB_ICONERROR);
+		zero::ErrorDialog::Show(exception.what());
 		return -1;
 	}
 
