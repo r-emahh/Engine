@@ -6,6 +6,7 @@
 #include "Core/Time/Time.h"
 #include "Core/Scene/Scene.h"
 #include "Core/Log/Log.h"
+#include "Core/Debug/Assert.h"
 #include <memory>
 #include <stdexcept>
 #include <utility>
@@ -49,6 +50,11 @@ Application::~Application() {
 /// メインループ
 /// </summary>
 void Application::Run(std::unique_ptr<Scene> initialScene) {
+
+	// Run は1回だけ呼ぶ前提。2回目は scene が残っているので、ここで気づける
+	ZERO_ASSERT(scene == nullptr, "Runは1回だけ呼べます");
+
+	// 初期シーンが無い場合は例外を投げる
 	if (!initialScene) {
 		throw std::invalid_argument("initialScene is null");
 	}
@@ -74,6 +80,7 @@ void Application::Run(std::unique_ptr<Scene> initialScene) {
 /// 更新処理
 /// </summary>
 void Application::Update() {
+	ZERO_ASSERT(scene != nullptr, "シーンがありません");
 	scene->Update(time->DeltaTime());
 }
 
@@ -81,6 +88,7 @@ void Application::Update() {
 /// 描画処理
 /// </summary>
 void Application::Draw() {
+	ZERO_ASSERT(scene != nullptr, "シーンがありません");
 	scene->Draw();
 }
 
