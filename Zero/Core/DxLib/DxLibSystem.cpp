@@ -4,6 +4,15 @@
 
 namespace zero {
 
+namespace {
+// DxLib のログ(Log.txt)は開発中(Debug ビルド)だけ出力する
+#ifdef _DEBUG
+constexpr int outputDxLibLog = 1;
+#else
+constexpr int outputDxLibLog = 0;
+#endif
+}
+
 DxLibSystem::DxLibSystem(const DxLibConfig& config) {
 
 	if (wasInitAttempted) {
@@ -11,7 +20,7 @@ DxLibSystem::DxLibSystem(const DxLibConfig& config) {
 	}
 
 	// ログ出力設定は先に行う
-	SetOutApplicationLogValidFlag(FALSE);
+	SetOutApplicationLogValidFlag(outputDxLibLog);
 
 	// 以降、DxLib に渡す文字列はすべて UTF-8 として扱う
 	if (SetUseCharCodeFormat(DX_CHARCODEFORMAT_UTF8) == -1) {
