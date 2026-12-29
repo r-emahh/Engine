@@ -9,9 +9,9 @@
 namespace {
 // 専用コンソールは開発中(Debug ビルド)だけ開く
 #ifdef _DEBUG
-bool useConsole = true;
+constexpr bool useConsole = true;
 #else
-bool useConsole = false;
+constexpr bool useConsole = false;
 #endif
 }
 
