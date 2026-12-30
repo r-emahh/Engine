@@ -67,7 +67,7 @@
   - DxLib 自身のログを Debug では有効にする。
 - [x] **`DxLibSystem::isInitialized` の仕様明確化**
   - 「プロセス内 1 回限り」とし、意図をコメントに書く。
-- [ ] **環境構築の整備**
+- [x] **環境構築の整備**
   - `README` に `$(DxLibDir)` の設定手順と DxLib のバージョン（3.25a）を記載する。
   - 日本語コメントが壊れている `DxLib.h` と `DxFunctionWin.h` を配布 zip から入れ直す。
   - x64 の Debug / Release をビルドするローカルスクリプトを用意する。CI は現在何もビルドしていない。
