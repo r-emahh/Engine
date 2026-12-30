@@ -62,7 +62,7 @@
   - `DxLibSystem` のログ設定の直後で `SetUseCharCodeFormat(DX_CHARCODEFORMAT_UTF8)` を呼ぶ。
   - `MessageBoxA` を UTF-16 変換 + `MessageBoxW` に置き換える。
 - [x] **`namespace zero` の導入**
-- [ ] **Log / Assert**
+- [x] **Log / Assert**
   - `AppConfig` に `LogConfig` を追加する。DxLib の初期化前・終了後にも書けるよう、DxLib に依存させない。
   - DxLib 自身のログを Debug では有効にする。
 - [x] **`DxLibSystem::isInitialized` の仕様明確化**
@@ -76,10 +76,13 @@
 
 ### M1: 操作できる
 
-- [ ] **実験（最初に行い、結果を記録する）**
+- [x] **実験（最初に行い、結果を記録する）**
   - 全画面切替で、`SetChangeScreenModeGraphicsSystemResetFlag(FALSE)` により画像・フォントが残るか。
+    - 結果: 残る（標準の TRUE では消える）。再読み込みは不要。
   - 16:9 以外の画面で、DxLib 標準の拡大機能により縦横比が保たれ黒帯が出るか。足りなければ `MakeScreen` で自作する。
+    - 結果: 保たれる。2560×1600 で上下に約 80px の帯が出た。自作は不要。
   - Alt+Tab の中断・復帰を検知できるか。手持ちのパッドが XInput 対応か。
+    - 結果: `SetAlwaysRunFlag(TRUE)` と `GetWindowActiveFlag()` で両方検知できる。パッドは XInput 対応（種類 2）。
 - [ ] **Scene の新しい形**
   - `Initialize(GameContext&)` / `Update(GameContext&, float)` / `Draw(Renderer&)` / `Terminate() noexcept`。`Terminate()` は `Initialize()` が成功したときだけ呼ぶ。
 - [ ] **Time**
